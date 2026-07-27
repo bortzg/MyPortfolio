@@ -2,45 +2,161 @@ import User from "../models/user.model.js";
 import jwt from "jsonwebtoken";
 import { expressjwt } from "express-jwt";
 import config from "./../../config/config.js";
+import bcrypt from "bcryptjs";
+
+
+
 const signin = async (req, res) => {
+
   try {
-    let user = await User.findOne({ email: req.body.email });
-    if (!user) return res.status(401).json({ error: "User not found" });
-    if (user.password !== req.body.password) {
-    return res.status(401).send({ error: "Email and password don't match." });
-  }
-    const token = jwt.sign({ _id: user._id }, config.jwtSecret);
-    res.cookie("t", token, { expire: new Date() + 9999 });
+
+    console.log("SIGNIN BODY:", req.body);
+
+    let user = await User.findOne({
+      email: req.body.email
+    });
+
+    console.log("FOUND USER:", user);
+
+
+    if (!user) {
+      return res.status(401).json({
+        error: "User not found"
+      });
+    }
+
+ 
+
+    const isMatch = await bcrypt.compare(
+    req.body.password,
+    user.password
+);
+
+console.log("ENTERED PASSWORD:", req.body.password);
+console.log("DATABASE PASSWORD:", user.password);
+console.log("PASSWORD MATCH:", isMatch);
+
+
+if (!isMatch) {
+
+    return res.status(401).json({
+        error: "Email and password don't match."
+    });
+
+}
+
+    const token = jwt.sign(
+      {
+        _id: user._id,
+        role: user.role
+      },
+      config.jwtSecret,
+      {
+        expiresIn: "24h"
+      }
+    );
+
+
+    res.cookie("t", token, {
+      expire: new Date() + 9999
+    });
+
+
     return res.json({
+
       token,
+
       user: {
         _id: user._id,
         name: user.name,
         email: user.email,
-      },
+        role: user.role
+      }
+
     });
+
+
   } catch (err) {
-    return res.status(401).json({ error: "Could not sign in" });
-  }
-};
-const signout = (req, res) => {
-  res.clearCookie("t");
-  return res.status(200).json({
-    message: "signed out",
-  });
-};
-const requireSignin = expressjwt({
-  secret: config.jwtSecret,
-  algorithms: ["HS256"],
-  userProperty: "auth",
-});
-const hasAuthorization = (req, res, next) => {
-  const authorized = req.profile && req.auth && req.profile._id == req.auth._id;
-  if (!authorized) {
-    return res.status(403).json({
-      error: "User is not authorized",
+
+    console.log("SIGNIN ERROR:", err);
+
+    return res.status(401).json({
+      error: err.message
     });
+
   }
-  next();
+
 };
-export default { signin, signout, requireSignin, hasAuthorization };
+
+
+
+const signout = (req, res) => {
+
+  res.clearCookie("t");
+
+  return res.status(200).json({
+
+    message: "signed out"
+
+  });
+
+};
+
+
+
+const requireSignin = expressjwt({
+
+  secret: config.jwtSecret,
+
+  algorithms: ["HS256"],
+
+  userProperty: "auth"
+
+});
+
+
+
+const hasAuthorization = (req, res, next) => {
+
+  const authorized =
+    req.profile &&
+    req.auth &&
+    req.profile._id == req.auth._id;
+
+
+  if (!authorized) {
+
+    return res.status(403).json({
+
+      error: "User is not authorized"
+
+    });
+
+  }
+
+
+  next();
+
+};
+
+
+const isAdmin = (req, res, next) => {
+
+  if (!req.auth || req.auth.role !== "admin") {
+
+    return res.status(403).json({
+
+      error: "Admin access only"
+
+    });
+
+  }
+
+
+  next();
+
+};
+
+
+
+export default { signin, signout, requireSignin, hasAuthorization, isAdmin};

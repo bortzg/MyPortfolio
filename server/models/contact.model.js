@@ -14,6 +14,16 @@ const contactSchema = new mongoose.Schema({
     email: {
         type: String,
         required: true
+    },
+
+    contactNumber: {
+        type: String,
+        required: true
+    },
+
+    github: {
+        type: String,
+        required: true
     }
 });
 

@@ -7,11 +7,13 @@ const qualificationSchema = new mongoose.Schema({
         required: true
     },
 
-    firstname: String,
+    
 
-    lastname: String,
+    
 
-    email: String,
+    school: String,
+
+    start: Date,
 
     completion: Date,
 

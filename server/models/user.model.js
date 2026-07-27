@@ -12,12 +12,19 @@ const UserSchema = new mongoose.Schema({
     email: {
         type: String,
         required: true,
-        trim: true
+        trim: true,
+        unique: true
     },
 
     password: {
         type: String,
         required: true
+    },
+
+    role: {
+        type: String,
+        enum: ["user", "admin"],
+        default: "user"
     },
 
     created: {
@@ -34,4 +41,3 @@ const UserSchema = new mongoose.Schema({
 
 
 export default mongoose.model("User", UserSchema);
-

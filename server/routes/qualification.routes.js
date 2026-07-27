@@ -20,7 +20,7 @@ router.route("/api/qualifications")
 
 router.route("/api/qualifications/:id")
     .get(getQualification)
-    .put(updateQualification)
-    .delete(deleteQualification);
+    .put(requireSignin, isAdmin, updateQualification)
+    .delete(requireSignin, isAdmin, deleteQualification);
 
 export default router;

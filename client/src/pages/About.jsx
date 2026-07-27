@@ -24,7 +24,7 @@ function About(){
                     </li>
 
                     <li>
-                        <Link to="/education">Education</Link>
+                        <Link to="/qualifications">Qualifications</Link>
                     </li>
 
                     <li>

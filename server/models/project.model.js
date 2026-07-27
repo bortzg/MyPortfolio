@@ -15,7 +15,9 @@ const projectSchema = new mongoose.Schema({
 
     completion: Date,
 
-    description: String
+    description: String,
+
+    Application: String
 
 });
 

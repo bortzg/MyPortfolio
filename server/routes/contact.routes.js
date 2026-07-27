@@ -21,8 +21,8 @@ router.route("/api/contacts")
 
 router.route("/api/contacts/:id")
     .get(getContact)
-    .put(updateContact)
-    .delete(deleteContact);
+    .put(requireSignin, isAdmin, updateContact)
+    .delete(requireSignin, isAdmin, deleteContact);
 
 
 export default router;

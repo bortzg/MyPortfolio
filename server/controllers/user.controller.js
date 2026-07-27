@@ -1,8 +1,18 @@
 import User from "../models/user.model.js";
 import extend from "lodash/extend.js";
 import errorHandler from "./error.controller.js";
+import bcrypt from "bcryptjs";
 const create = async (req, res) => {
-  const user = new User(req.body);
+
+  const hashedPassword = await bcrypt.hash(req.body.password, 10);
+
+  const user = new User({
+    name: req.body.name,
+    email: req.body.email,
+    password: hashedPassword,
+    role: "user"
+
+  });
   try {
     await user.save();
     return res.status(200).json({
