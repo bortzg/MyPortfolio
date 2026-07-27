@@ -4,17 +4,10 @@ import React, { useEffect, useState } from "react";
 
 function Contact() {
 
-
     const [contacts, setContacts] = useState([]);
-
     const [selectedContact, setSelectedContact] = useState(null);
-
-
     const user = JSON.parse(localStorage.getItem("user"));
 
-
-
-    // GET contacts
     useEffect(() => {
 
 
@@ -39,11 +32,6 @@ function Contact() {
 
     }, []);
 
-
-
-
-
-    // DELETE contact
     const deleteContact = async(id)=>{
 
 
@@ -93,11 +81,6 @@ function Contact() {
 
     };
 
-
-
-
-
-    // Select contact for editing
     const editContact = (contact)=>{
 
 
@@ -106,11 +89,6 @@ function Contact() {
 
     };
 
-
-
-
-
-    // UPDATE contact
     const updateContact = async(e)=>{
 
 
@@ -183,12 +161,7 @@ function Contact() {
 
     };
 
-
-
-
-
-
-    return(
+     return(
 
         <>
 
@@ -243,17 +216,12 @@ function Contact() {
         </nav>
 
 
-
-
-
         <section>
 
 
             <h1>
                 Contact
             </h1>
-
-
 
 
             {
@@ -265,8 +233,6 @@ function Contact() {
                     <h2>
                         Edit Contact
                     </h2>
-
-
 
                     <input
 
@@ -286,9 +252,6 @@ function Contact() {
 
                     />
 
-
-
-
                     <input
 
                     value={selectedContact.lastname}
@@ -306,9 +269,6 @@ function Contact() {
                     }
 
                     />
-
-
-
 
                     <input
 
@@ -328,9 +288,6 @@ function Contact() {
 
                     />
 
-
-
-
                     <input
 
                     value={selectedContact.contactNumber}
@@ -348,10 +305,6 @@ function Contact() {
                     }
 
                     />
-
-
-
-
 
                     <input
 
@@ -371,9 +324,6 @@ function Contact() {
 
                     />
 
-
-
-
                     <button type="submit">
                         Save Changes
                     </button>
@@ -386,7 +336,6 @@ function Contact() {
                     onClick={()=>setSelectedContact(null)}
 
                     >
-
                     Cancel
 
                     </button>
@@ -396,13 +345,6 @@ function Contact() {
 
             )
             }
-
-
-
-
-
-
-
 
             {
                 contacts.map((contact)=>(
@@ -483,10 +425,6 @@ function Contact() {
 
                 ))
             }
-
-
-
-
 
         </section>
 

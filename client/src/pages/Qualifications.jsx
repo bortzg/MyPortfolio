@@ -10,10 +10,7 @@ function Qualifications() {
 
 
     const user = JSON.parse(localStorage.getItem("user"));
-
-
-
-    // GET qualifications
+  
     useEffect(() => {
 
         fetch("http://localhost:3000/api/qualifications")
@@ -34,10 +31,6 @@ function Qualifications() {
 
     }, []);
 
-
-
-
-    // DELETE qualification
     const deleteQualification = async (id) => {
 
         try {
@@ -71,23 +64,12 @@ function Qualifications() {
 
     };
 
-
-
-
-
-    // Select qualification to edit
     const editQualification = (qualification) => {
 
         setSelectedQualification(qualification);
 
     };
 
-
-
-
-
-
-    // UPDATE qualification
     const updateQualification = async (e) => {
 
         e.preventDefault();
@@ -115,11 +97,7 @@ function Qualifications() {
                 }
             );
 
-
-
             const updatedQualification = await response.json();
-
-
 
             setQualifications(
 
@@ -133,10 +111,7 @@ function Qualifications() {
 
             );
 
-
-
             setSelectedQualification(null);
-
 
         }
         catch(error){
@@ -147,11 +122,6 @@ function Qualifications() {
 
 
     };
-
-
-
-
-
 
     return (
 
@@ -207,22 +177,12 @@ function Qualifications() {
 
         </nav>
 
-
-
-
-
         <section>
 
 
             <h1>
                 Qualifications
             </h1>
-
-
-
-
-
-            {/* EDIT FORM */}
 
             {
             selectedQualification && user?.role === "admin" && (
@@ -233,8 +193,6 @@ function Qualifications() {
                     <h2>
                         Edit Qualification
                     </h2>
-
-
 
                     <input
 
@@ -255,10 +213,6 @@ function Qualifications() {
                         }
 
                     />
-
-
-
-
                     <input
 
                         type="text"
@@ -278,10 +232,6 @@ function Qualifications() {
                         }
 
                     />
-
-
-
-
 
                     <input
 
@@ -303,16 +253,11 @@ function Qualifications() {
 
                     />
 
-
-
-
                     <button type="submit">
 
                         Save Changes
 
                     </button>
-
-
 
                     <button
 
@@ -398,9 +343,6 @@ function Qualifications() {
                         <p>
                             {qualification.description}
                         </p>
-
-
-
 
 
                         {
